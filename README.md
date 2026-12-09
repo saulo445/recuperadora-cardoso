@@ -1,6 +1,6 @@
 # Recuperadora Cardoso — site
 
-Página única estática (HTML + CSS, sem JavaScript) da Recuperadora Cardoso, Limeira-SP. Direção visual "Letreiro de Bairro". Publica direto no GitHub Pages (todos os caminhos são relativos).
+Página única estática (HTML + CSS; JavaScript só na seção 3D) da Recuperadora Cardoso, Limeira-SP. Direção visual "Letreiro de Bairro". Publica direto no GitHub Pages (todos os caminhos são relativos).
 
 ## Ver localmente
 Abrir `index.html` no navegador.
@@ -18,6 +18,9 @@ Em `index.html`, cada espaço reservado é um `<div class="ph">…</div>` (4 no 
 
 ## Como trocar os depoimentos
 Na seção `#avaliacoes`, cada `<div class="tc">` marcado "Placeholder" vira um depoimento real (só com autorização de quem escreveu). Estrutura sugerida: texto do depoimento e, se autorizado, o nome. O estilo tracejado serve só para placeholder; troque a classe `tc` por uma nova quando houver o depoimento final.
+
+## Seção 3D ("Do amassado ao brilho")
+Logo abaixo do hero, `#etapas`: carro 3D em cena de rolagem com as 4 etapas (`assets/js/carro3d.js`, modelo em `assets/3d/car-concept.glb`, estilos no fim de `style.css`). three.js vem de CDN por import map com versão fixa (no `<head>`) e só é baixado depois do carregamento da página, quando a seção chega perto da tela. Sem WebGL ou com erro, a seção vira um bloco simples com a foto da fachada e os 4 textos. Para testes: `?debug` mostra o indicador de desempenho, `?q=low` desliga pós-processamento e reflexo, `?q=off` força o bloco simples, `?lv=N` aplica N degraus de degradação, `?pr=N` fixa a densidade de pixels. Licença e crédito do modelo (CC BY 4.0): `LICENCAS.md` e rodapé.
 
 ## Logo
 `assets/img/logo.png` (240 px, círculo com cantos transparentes) foi recortado do print de celular do logo. Não mostrar acima de 240 px de largura (a fonte tem ~486 px). `favicon.png` e `apple-touch-icon.png` saem do mesmo recorte. Se houver o arquivo original do logo, vale refazer estes três.
