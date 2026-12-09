@@ -81,7 +81,8 @@ function boot(sec) {
       s.position.set(x, 11.5, 0); s.rotation.x = Math.PI / 2; env.add(s);
     });
     const ringGeo = new THREE.TorusGeometry(R_RING, 0.05 * R_RING / 7.5, 8, mobile ? 56 : 120);
-    const haloGeo = new THREE.TorusGeometry(R_RING, 0.2 * R_RING / 7.5, 12, mobile ? 40 : 64);
+    const haloGeo = new THREE.TorusGeometry(R_RING, 0.2 * R_RING / 7.5, 12, mobile ? 20 : 32, Math.PI);
+    const archGeo = new THREE.TorusGeometry(R_RING, 0.05 * R_RING / 7.5, 8, mobile ? 28 : 60, Math.PI);
     const tunnel = new THREE.Group();
     scene.add(tunnel);
     const envMats = [], rings = [];
@@ -104,7 +105,7 @@ void main() {
   #include <colorspace_fragment>
 }`
       });
-      const mesh = new THREE.Mesh(ringGeo, core);
+      const mesh = new THREE.Mesh(archGeo, core);
       const halo = new THREE.Mesh(haloGeo, glow); // brilho barato para quando não há bloom (celular / GPU fraca)
       mesh.add(halo); tunnel.add(mesh);
       rings.push({ mesh, core, glow, halo });
@@ -307,8 +308,17 @@ material.clearcoat = gM;
     car.rotation.y = Math.PI;
     rig.add(car); scene.add(rig);
     rig.updateMatrixWorld(true);
+    const WN = ['WheelFrontL', 'WheelFrontR', 'WheelRearL', 'WheelRearR'];
+    // O piso é o ponto mais baixo dos pneus (centro da roda - raio do pneu), não da caixa do modelo: o para-choque desce
+    // abaixo dos pneus, e a caixa de uma roda com cambagem/convergência fica maior que o pneu.
+    let tire = null;
+    car.getObjectByName('WheelRearL').traverse(o => { if (o.isMesh && o.material.name === 'Tiretread') tire = o.geometry; });
+    tire.computeBoundingBox();
+    const TR = tire.boundingBox.max.y, TW = tire.boundingBox.max.x; // raio e meia-largura do pneu
+    const wheelPos = n => car.getObjectByName(n).getWorldPosition(new THREE.Vector3());
+    const tireMin = Math.min(...WN.map(n => wheelPos(n).y - TR));
     const cb = new THREE.Box3().setFromObject(car);
-    car.position.set(-(cb.min.x + cb.max.x) / 2, -cb.min.y, -(cb.min.z + cb.max.z) / 2);
+    car.position.set(-(cb.min.x + cb.max.x) / 2, -tireMin, -(cb.min.z + cb.max.z) / 2);
     rig.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(car);
     const paintMeshes = [];
@@ -334,12 +344,20 @@ material.clearcoat = gM;
       if (hit) { paintU.uDC.value[i].copy(hit.point); paintU.uDS.value[i].set(1 / r[0], 1 / r[1], 1 / r[2]); paintU.uDD.value[i] = depth; }
     });
 
-    // Sombra de contato sob o carro
-    const sh = document.createElement('canvas'); sh.width = sh.height = 128;
-    const sx = sh.getContext('2d'), sg = sx.createRadialGradient(64, 64, 0, 64, 64, 64);
-    sg.addColorStop(0, '#000'); sg.addColorStop(0.55, '#2a2a2a'); sg.addColorStop(1, '#fff');
-    sx.fillStyle = sg; sx.fillRect(0, 0, 128, 128);
-    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(box.max.x - box.min.x + 0.9, box.max.z - box.min.z + 1.2),
+    // Sombra de contato desenhada para o contorno do carro: corpo mais suave e manchas mais escuras sob cada pneu
+    const bw = box.max.x - box.min.x, bl = box.max.z - box.min.z, PW = bw + 1, PL = bl + 1.2, CW = 256, CH = Math.round(256 * PL / PW);
+    const sh = document.createElement('canvas'); sh.width = CW; sh.height = CH;
+    const sx = sh.getContext('2d');
+    sx.fillStyle = '#fff'; sx.fillRect(0, 0, CW, CH);
+    const blob = (cx, cz, hw, hl, layers, grow, alpha) => { // retângulo arredondado em camadas, de dentro para fora, que se somam num contorno suave
+      for (let k = 0; k < layers; k++) {
+        const g = k * grow, w = (hw + g) * 2 * CW / PW, h = (hl + g) * 2 * CH / PL, x = (cx + PW / 2) * CW / PW - w / 2, y = (cz + PL / 2) * CH / PL - h / 2;
+        sx.fillStyle = `rgba(0,0,0,${alpha})`; sx.beginPath(); sx.roundRect ? sx.roundRect(x, y, w, h, Math.min(w, h) * 0.3) : sx.rect(x, y, w, h); sx.fill();
+      }
+    };
+    blob(0, 0, bw / 2 - 0.3, bl / 2 - 0.25, 14, 0.04, 0.05);
+    WN.forEach(n => { const c = wheelPos(n); blob(c.x, c.z, TW, TR * 0.55, 8, 0.03, 0.12); });
+    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(PW, PL),
       new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sh), blending: THREE.MultiplyBlending, toneMapped: false, transparent: true }));
     shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.002; shadow.renderOrder = 2;
     scene.add(shadow);
@@ -378,7 +396,6 @@ material.clearcoat = gM;
 
     // Reflexo no chão = cópia espelhada (só no desktop; no celular dobraria o custo de desenho)
     let mirrorObj = null;
-    const WN = ['WheelFrontL', 'WheelFrontR', 'WheelRearL', 'WheelRearR'];
     const wheels = WN.map(n => car.getObjectByName(n));
     if (!mobile && QS.get('q') !== 'low' && QS.get('m') !== '0') {
       const mirror = rig.clone();
@@ -431,7 +448,8 @@ material.clearcoat = gM;
       const a = KF[i], b = KF[i + 1];
       const az = THREE.MathUtils.degToRad(L(a.az, b.az, t));
       const aspect = camera.aspect;
-      const r = L(a.r, b.r, t) * (aspect < 1 ? Math.min(3, 1.2 / aspect) * 0.3249 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) : 1);
+      // retrato: recua o quanto precisa para caber; telas menos largas que 2:1 também recuam um pouco, para o carro não cortar na lateral
+      const r = L(a.r, b.r, t) * (aspect < 1 ? Math.min(3, 1.2 / aspect) * 0.43 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) : Math.max(1, 2 / aspect) ** 0.8);
       camera.position.set(Math.sin(az) * r, L(a.h, b.h, t), Math.cos(az) * r);
       camera.lookAt(L(a.tx, b.tx, t), L(a.ty, b.ty, t), 0);
     }
@@ -495,7 +513,7 @@ material.clearcoat = gM;
         cur += (target - cur) * Math.min(1, dt * 5);
         if (Math.abs(target - cur) < 1e-4) cur = target;
         const spin = dt * 0.7 * sm(0.8, 0.95, cur);
-        wheels.forEach(w => { w.rotation.x += spin; });
+        wheels.forEach(w => w.rotateX(spin)); // gira em torno do eixo local, mantendo a cambagem/convergência do modelo
         // GPU fraca: só mede depois de 2 s e 120 quadros (compilação de shader e PMREM não contam), em janelas de 45 quadros.
         // Média > 60 ms = claramente pesado: desce 2 degraus de uma vez; > 34 ms por 2 janelas seguidas: desce 1.
         if (composer && now - t0 > 2000 && ++frames > 120) {
