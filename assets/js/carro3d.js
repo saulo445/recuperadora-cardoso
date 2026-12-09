@@ -13,7 +13,7 @@ function boot(sec) {
   const QS = new URLSearchParams(location.search);
 
   const gl = document.createElement('canvas').getContext('webgl2');
-  if (!gl || QS.get('q') === 'off') return;
+  if (!gl || QS.get('q') === 'off' || navigator.connection?.saveData) return; // economia de dados: fica o bloco simples
 
   sec.classList.add('cine--on');
   const fail = () => { sec.classList.remove('cine--on'); sec.classList.remove('cine--ready'); renderer?.setAnimationLoop(null); };
@@ -35,6 +35,12 @@ function boot(sec) {
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
+  // As etapas inativas ficam só transparentes (continuam para leitor de tela e Tab): ao receber foco, a seção rola até a etapa
+  steps.forEach((el, k) => el.addEventListener('focusin', () => {
+    if (!sec.classList.contains('cine--on') || el.classList.contains('on')) return;
+    const r = sec.getBoundingClientRect(), span = r.height - sticky.offsetHeight;
+    scrollTo({ top: scrollY + r.top - hh + span * k / 3, behavior: 'instant' });
+  }));
 
   // Começa depois do carregamento da página (o hero não disputa banda) e só quando a seção chega perto da tela
   const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, { once: true }));
@@ -42,7 +48,7 @@ function boot(sec) {
     if (!e.isIntersecting) return;
     io.disconnect();
     loaded.then(start).catch(err => { console.warn('3D indisponível, usando o bloco simples:', err); fail(); });
-  }, { rootMargin: '600px 0px' });
+  }, { rootMargin: innerWidth < 700 ? '150px 0px' : '600px 0px' }); // celular: só quando a seção está prestes a entrar
   io.observe(sec);
 
   async function start() {
