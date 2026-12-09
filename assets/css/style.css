@@ -42,7 +42,7 @@ nav.m a:hover{color:var(--lime);text-decoration:underline;text-underline-offset:
 .hd .btn{min-height:46px;font-size:15px;padding:0 18px;box-shadow:none;border-color:var(--lime)}
 
 /* hero */
-.hero{padding:64px 0 72px;overflow-x:clip}
+.hero{padding:64px 0 72px;overflow-x:clip;min-height:calc(100vh - 92px);min-height:calc(100svh - 92px);display:grid;align-content:center}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
 .kick{font:600 15px var(--f-body);color:var(--lime);margin-bottom:16px}
 h1{font:900 min(5.4vw,66px)/.98 var(--f-display);letter-spacing:-.02em;text-wrap:balance}
@@ -170,7 +170,7 @@ footer .wrap{display:flex;gap:12px 24px;align-items:center;justify-content:space
   .wrap{padding:0 20px}
   .hd{min-height:64px}.hd .btn{display:none}
   .brand{font-size:18px}
-  .hero{padding:36px 0 56px}
+  .hero{padding:36px 0 56px;min-height:calc(100vh - 84px);min-height:calc(100svh - 84px)}
   h1{font-size:calc((100vw - 40px)/8.8)}
   .lead{font-size:18px}
   .plate{display:block}
