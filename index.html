@@ -21,6 +21,7 @@
   <symbol id="wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.8-2-1-1 .8a4.6 4.6 0 0 1-2.3-2.3l.8-1-1-2z"/></symbol>
   <symbol id="tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
   <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></symbol>
 </svg>
 
 <a class="skip" href="#topo">Pular para o conteúdo</a>
@@ -80,13 +81,80 @@
 
 <section id="fotos" class="paper fotos"><div class="wrap">
   <h2>Antes e depois</h2>
-  <p class="sub">O trabalho aparece na lataria. Aqui entram as fotos reais da oficina.</p>
-  <div class="polas">
-    <figure class="frame"><div class="ph" role="img" aria-label="Espaço reservado para foto do antes"><div><b>Antes</b><span>Foto real a enviar</span></div></div><figcaption>Antes</figcaption></figure>
-    <figure class="frame"><div class="ph" role="img" aria-label="Espaço reservado para foto do depois"><div><b>Depois</b><span>Foto real a enviar</span></div></div><figcaption>Depois</figcaption></figure>
-    <figure class="frame"><div class="ph" role="img" aria-label="Espaço reservado para foto do polimento completo"><div><b>Polimento</b><span>Foto real a enviar</span></div></div><figcaption>Polimento completo</figcaption></figure>
+  <p class="sub">O trabalho aparece na lataria. Serviços reais feitos aqui na oficina, em Limeira.</p>
+  <div class="pairs">
+    <figure class="frame pair">
+      <div class="pair-grid">
+        <div class="stage">
+          <span class="tag tag-b">Antes</span>
+          <picture>
+            <source srcset="assets/img/par1-antes.webp" type="image/webp">
+            <img class="photo" src="assets/img/par1-antes.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Antes: lateral traseira esquerda de sedan Chevrolet prata com amassado profundo e ralados entre a porta e a caixa de roda">
+          </picture>
+        </div>
+        <div class="stage">
+          <span class="tag tag-a">Depois</span>
+          <picture>
+            <source srcset="assets/img/par1-depois.webp" type="image/webp">
+            <img class="photo" src="assets/img/par1-depois.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Depois: mesma lateral esquerda do sedan Chevrolet prata alinhada e repintada sem marcas nem diferença de tonalidade">
+          </picture>
+        </div>
+      </div>
+      <figcaption><strong>Funilaria e pintura lateral</strong><span>Desamassamento de porta e caixa de roda com repintura metálica.</span></figcaption>
+    </figure>
+
+    <figure class="frame pair">
+      <div class="pair-grid">
+        <div class="stage">
+          <span class="tag tag-b">Antes</span>
+          <picture>
+            <source srcset="assets/img/par2-antes.webp" type="image/webp">
+            <img class="photo" src="assets/img/par2-antes.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Antes: traseira de Volkswagen Fusca 1500 vermelho desmontada na oficina, com pintura fosca e cavidades das lanternas em massa">
+          </picture>
+        </div>
+        <div class="stage">
+          <span class="tag tag-a">Depois</span>
+          <picture>
+            <source srcset="assets/img/par2-depois.webp" type="image/webp">
+            <img class="photo" src="assets/img/par2-depois.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Depois: traseira do mesmo Fusca 1500 finalizada com pintura vermelha espelhada, vidro, lanternas novas e para-choque cromado">
+          </picture>
+        </div>
+      </div>
+      <figcaption><strong>Reforma e pintura geral · Fusca 1500</strong><span>Preparação completa da carroceria, pintura e montagem.</span></figcaption>
+    </figure>
+
+    <figure class="frame pair">
+      <div class="pair-grid">
+        <div class="stage">
+          <span class="tag tag-b">Antes</span>
+          <picture>
+            <source srcset="assets/img/par3-antes.webp" type="image/webp">
+            <img class="photo" src="assets/img/par3-antes.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Antes: traseira direita de Volkswagen Brasília bege desmontada, sem para-choque e com o vão da lanterna enferrujado">
+          </picture>
+        </div>
+        <div class="stage">
+          <span class="tag tag-a">Depois</span>
+          <picture>
+            <source srcset="assets/img/par3-depois.webp" type="image/webp">
+            <img class="photo" src="assets/img/par3-depois.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Depois: lateral traseira da mesma Brasília bege com pintura nova e brilhante">
+          </picture>
+        </div>
+      </div>
+      <figcaption><strong>Lanternagem e repintura · Brasília</strong><span>Recuperação da traseira, alinhamento e pintura completa.</span></figcaption>
+    </figure>
+
+    <aside class="ig-card" aria-label="Instagram da oficina">
+      <div class="ig-top">
+        <span class="ig-badge" aria-hidden="true"><svg class="i"><use href="#ig"/></svg></span>
+        <span class="ig-handle">@recuperadora_cardoso</span>
+      </div>
+      <div>
+        <h3>Veja mais trabalhos no Instagram</h3>
+        <p>Reformas completas, pinturas inteiras e registros do dia a dia aqui na oficina.</p>
+      </div>
+      <a class="btn btn-wa" href="https://www.instagram.com/recuperadora_cardoso/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ig"/></svg>Ver no Instagram</a>
+    </aside>
   </div>
-  <p class="note">Espaços reservados. Cada moldura recebe uma foto real no mesmo formato.</p>
 </div></section>
 <div class="stripe" aria-hidden="true"></div>
 
@@ -128,7 +196,7 @@
 </div></div>
 </main>
 
-<footer><div class="wrap"><span>© Recuperadora Cardoso · Limeira-SP</span><span>Rua General Osório, 206 — Boa Vista · <span class="nw">CEP 13486-113</span></span></div></footer>
+<footer><div class="wrap"><span>© Recuperadora Cardoso · Limeira-SP</span><span>Rua General Osório, 206 — Boa Vista · <span class="nw">CEP 13486-113</span></span><a class="ft-ig" href="https://www.instagram.com/recuperadora_cardoso/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ig"/></svg>@recuperadora_cardoso</a></div></footer>
 
 <div class="bar" role="group" aria-label="Contato rápido">
   <a class="btn btn-wa" href="https://wa.me/5519981468721" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
