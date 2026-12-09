@@ -15,6 +15,7 @@
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -66,6 +67,28 @@
   </figure>
 </div></div>
 <div class="stripe" aria-hidden="true"></div>
+
+<section id="etapas" class="cine" data-cine aria-labelledby="etapas-t">
+  <div class="cine-sticky">
+    <div class="cine-view" aria-hidden="true"><canvas></canvas><span class="cine-load">Carregando o carro</span><span class="cine-hint">Role para ver</span></div>
+    <div class="wrap cine-copy">
+      <figure class="frame cine-photo"><picture>
+        <source srcset="assets/img/fachada.webp" type="image/webp">
+        <img class="photo" src="assets/img/fachada.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Fachada verde-limão da Recuperadora Cardoso, número 206, em Limeira">
+      </picture></figure>
+      <div class="cine-txt">
+        <h2 id="etapas-t" class="cine-title">Do amassado ao brilho</h2>
+        <ol class="cine-steps">
+          <li class="cine-step on" data-i="0"><span class="cine-n">01 / 04</span><h3>Funilaria</h3><p>O carro chega marcado. A gente devolve a forma original, chapa por chapa.</p></li>
+          <li class="cine-step" data-i="1"><span class="cine-n">02 / 04</span><h3>Lanternagem</h3><p>Amassados e batidas saem da lataria. Linhas e vãos voltam ao lugar.</p></li>
+          <li class="cine-step" data-i="2"><span class="cine-n">03 / 04</span><h3>Pintura</h3><p>Da base ao verniz, a cor volta com brilho. Do fosco ao espelho.</p></li>
+          <li class="cine-step" data-i="3"><span class="cine-n">04 / 04</span><h3>Chama a Cardoso</h3><p>Mande uma foto e peça seu orçamento.</p>
+            <a class="btn btn-wa" href="https://wa.me/5519981468721" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#wa"/></svg>Chamar no WhatsApp</a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="servicos" class="paper"><div class="wrap">
   <h2>O que a gente faz</h2>
@@ -207,12 +230,13 @@
 </div></div>
 </main>
 
-<footer><div class="wrap"><span>© Recuperadora Cardoso · Limeira-SP</span><span>Rua General Osório, 206 — Boa Vista · <span class="nw">CEP 13486-113</span></span><a class="ft-ig" href="https://www.instagram.com/recuperadora_cardoso/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ig"/></svg>@recuperadora_cardoso</a></div></footer>
+<footer><div class="wrap"><span>© Recuperadora Cardoso · Limeira-SP</span><span>Rua General Osório, 206 — Boa Vista · <span class="nw">CEP 13486-113</span></span><span class="credit">Modelo 3D «Car Concept» © Darmstadt Graphics Group, autoria de Eric Chadwick, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, adaptado.</span><a class="ft-ig" href="https://www.instagram.com/recuperadora_cardoso/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ig"/></svg>@recuperadora_cardoso</a></div></footer>
 
 <div class="bar" role="group" aria-label="Contato rápido">
   <a class="btn btn-wa" href="https://wa.me/5519981468721" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
   <a class="btn btn-w" href="tel:+5519981468721"><svg class="i" aria-hidden="true"><use href="#tel"/></svg>Ligar</a>
   <a class="btn btn-w" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+General+Os%C3%B3rio+206+Boa+Vista+Limeira+SP" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#pin"/></svg>Mapa</a>
 </div>
+<script type="module" src="assets/js/carro3d.js"></script>
 </body>
 </html>

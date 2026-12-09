@@ -198,3 +198,51 @@ footer .wrap{display:flex;gap:12px 24px;align-items:center;justify-content:space
   .btn:hover,.btn:active,.plate:hover,.plate:active{transform:none}
   .pairs .pair{transform:none}
 }
+
+/* seção 3D "etapas": bloco simples por padrão; assets/js/carro3d.js liga .cine--on quando há WebGL */
+.cine{background:var(--ink);color:#fff}
+.cine-view{display:none}
+.cine .cine-copy{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.cine-title{margin-bottom:28px}
+.cine-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cine-step{border:3px solid #5d7d66;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.cine-n{font:700 15px var(--f-plate);letter-spacing:.24em;color:var(--lime)}
+.cine-step h3{font:900 clamp(24px,3vw,32px)/1.05 var(--f-display)}
+.cine-step p{font-size:16px;color:#d6e3d3}
+.cine-step .btn{margin-top:12px;align-self:flex-start;padding:0 18px;font-size:15px}
+.credit{flex-basis:100%;font-size:12px;color:#8e978f}
+.credit a{color:inherit}
+
+.cine--on{--hh:76px;padding:0;height:400vh;height:400svh}
+.cine--on .cine-sticky{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));overflow:hidden}
+.cine--on .cine-view{display:block;position:absolute;inset:0}
+.cine-view::before{content:"";position:absolute;inset:0;background:url(../img/fachada.jpg) center/cover;filter:grayscale(.6) brightness(.5)}
+.cine-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
+.cine--ready .cine-view canvas{opacity:1}
+.cine-view::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(13,15,14,.92) 0,rgba(13,15,14,0) 42%),linear-gradient(90deg,rgba(13,15,14,.75) 0,rgba(13,15,14,0) 38%),radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(13,15,14,.7))}
+.cine-load{position:absolute;inset:0;z-index:1;display:grid;place-items:center;font:700 16px var(--f-plate);letter-spacing:.2em;text-transform:uppercase;color:var(--lime);transition:opacity .6s;pointer-events:none}
+.cine--ready .cine-load{opacity:0}
+.cine-hint{position:absolute;z-index:1;right:28px;bottom:28px;font:700 13px var(--f-plate);letter-spacing:.22em;text-transform:uppercase;color:#a9a79c;transition:opacity .4s}
+.cine-hint.off{opacity:0}
+.cine--on .cine-copy{position:absolute;inset:0;display:block;pointer-events:none}
+.cine--on .cine-photo{display:none}
+.cine--on .cine-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cine--on .cine-steps{display:block}
+.cine--on .cine-step{position:absolute;left:28px;right:28px;bottom:36px;max-width:34rem;display:block;border:0;border-radius:0;padding:0;visibility:hidden;opacity:0;transition:opacity .6s ease,visibility 0s .6s}
+.cine--on .cine-step.on{visibility:visible;opacity:1;pointer-events:auto;transition-delay:.15s,0s}
+.cine--on .cine-step h3{font-size:clamp(44px,7vw,96px);line-height:.95;letter-spacing:-.02em;margin:.1em 0 .25em}
+.cine--on .cine-step p{font-size:19px;max-width:28rem;color:#e3ecdf}
+.cine--on .cine-step .btn{margin-top:20px}
+@media (max-width:960px){
+  .cine .cine-copy{grid-template-columns:minmax(0,1fr);gap:32px}
+  .cine-photo{max-width:480px}
+}
+@media (max-width:600px){
+  .cine--on{--hh:68px}
+  .cine-steps{grid-template-columns:minmax(0,1fr)}
+  .cine--on .cine-step{left:20px;right:20px;bottom:calc(88px + env(safe-area-inset-bottom))}
+  .cine--on .cine-step h3{font-size:clamp(40px,13vw,56px)}
+  .cine--on .cine-step p{font-size:17px}
+  .cine-hint{display:none}
+  .cine--on .cine-step .btn{width:100%}
+}
