@@ -138,10 +138,9 @@ dl.l div{display:flex;gap:16px;padding:14px 0;border-top:2px solid var(--ink)}
 dl.l div:last-child{border-bottom:2px solid var(--ink)}
 dl.l dt{flex:0 0 120px;font:800 15px var(--f-display)}
 dl.l dd a{display:inline-flex;align-items:center;min-height:48px;margin:-12px 0}
-.map{border:4px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 var(--ink);min-height:400px;display:grid;place-items:center;text-align:center;padding:24px;background:#e7e6dc}
-.pin{display:inline-grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--green);color:#fff;border:3px solid var(--ink);margin-bottom:14px}
-.pin svg{width:32px;height:32px}
-.map p{margin-bottom:18px;font-weight:600}
+.map{border:4px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column;background:#e7e6dc}
+.map iframe{display:block;width:100%;height:100%;min-height:360px;flex:1;border:0}
+.map .btn{margin:16px;align-self:flex-start}
 
 .fin{background:var(--lime);color:var(--ink);padding:64px 0}
 .fin .wrap{display:flex;align-items:center;gap:32px;justify-content:space-between;flex-wrap:wrap}
